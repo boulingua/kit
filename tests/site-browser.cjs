@@ -36,14 +36,7 @@ function siteCode(repo, config) {
   assert.match(code||'',/^[a-z][a-z0-9-]*$/,'declare a site code or product publication path');
   return code;
 }
-async function settleTransitions(page) {
-  await page.evaluate(async()=>{
-    // Media changes must reach style/layout before collecting their transitions.
-    await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);
-    await Promise.all(document.getAnimations().filter(animation=>animation.effect.getTiming().iterations!==Infinity)
-      .map(animation=>animation.finished.catch(()=>{})));
-  });
-}
+const { settleTransitions } = require('./theme-transitions.cjs');
 (async()=>{
   const repos=process.argv.slice(2).map(x=>path.resolve(x));assert.ok(repos.length,'Give at least one built course repository');
   const output=process.env.BROWSER_ARTIFACTS||path.resolve('build/browser');fs.mkdirSync(output,{recursive:true});
