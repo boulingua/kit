@@ -93,7 +93,7 @@ zuständig:
 **Sächsischer Datenschutz- und Transparenzbeauftragter**\
 Devrientstraße 1\
 01067 Dresden\
-<https://www.saechsdsb.de/>
+<https://www.datenschutz.sachsen.de/>
 
 Unabhängig davon können Sie sich an die für Ihren Wohnort
 zuständige Landesdatenschutzbehörde wenden.
